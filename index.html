@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Welcome - Auth Testing App{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <div class="hero-content">
+        <h1 class="hero-title">Welcome to <span class="highlight">AuthTest</span></h1>
+        <p class="hero-subtitle">Secure registration and login system built for comprehensive software testing. Test UI, validation, responsiveness, and more!</p>
+        <div class="hero-buttons">
+            <a href="{{ url_for('login') }}" class="btn btn-primary">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </a>
+            <a href="{{ url_for('register') }}" class="btn btn-secondary">
+                <i class="fas fa-user-plus"></i> Register
+            </a>
+        </div>
+        <div class="features">
+            <div class="feature">
+                <i class="fas fa-check-circle"></i>
+                <span>Many form fields for validation testing</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-mobile-alt"></i>
+                <span>Fully responsive design</span>
+            </div>
+            <div class="feature">
+                <i class="fas fa-bug"></i>
+                <span>Dashboard for functionality testing</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+

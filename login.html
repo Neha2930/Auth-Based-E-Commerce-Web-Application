@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Auth Testing App{% endblock %}
+
+{% block content %}
+<div class="auth-container">
+    <div class="auth-card">
+        <div class="auth-header">
+            <i class="fas fa-sign-in-alt auth-icon"></i>
+            <h2>Login to Your Account</h2>
+            <p>Enter your credentials to access the testing dashboard</p>
+        </div>
+        <form method="POST" class="auth-form" id="loginForm">
+            <div class="form-group">
+                <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                <input type="email" id="email" name="email" required placeholder="your@email.com">
+                <span class="error"></span>
+            </div>
+            <div class="form-group">
+                <label for="password"><i class="fas fa-lock"></i> Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter your password">
+                <span class="error"></span>
+            </div>
+            <div class="form-options">
+                <label class="checkbox-container">
+                    <input type="checkbox" name="remember">
+                    <span class="checkmark"></span>
+                    Remember me
+                </label>
+            </div>
+            <button type="submit" class="btn btn-primary full-width">
+                <i class="fas fa-arrow-right"></i>
+                Sign In
+            </button>
+        </form>
+        <div class="auth-footer">
+            <p>Don't have an account? <a href="{{ url_for('register') }}">Register here</a></p>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    // Form validation
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        // Client-side validation handled in script.js
+    });
+</script>
+{% endblock %}
+

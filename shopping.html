@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}E-Commerce Shopping Store{% endblock %}
+
+{% block content %}
+<div class="shopping-container">
+    <!-- Header -->
+    <div class="store-header">
+        <h1><i class="fas fa-shopping-cart"></i> Welcome to Our Store</h1>
+        <p>Test our complete shopping experience!</p>
+    </div>
+
+    <!-- Controls -->
+    <div class="controls">
+        <input type="text" id="search" placeholder="🔍 Search products...">
+        <select id="filter">
+            <option value="">All Categories</option>
+            <option value="phone">Phones</option>
+            <option value="laptop">Laptops</option>
+            <option value="tablet">Tablets</option>
+            <option value="accessory">Accessories</option>
+        </select>
+        <button onclick="loadProducts()">Refresh</button>
+    </div>
+
+    <!-- Products Grid -->
+    <div class="products-grid" id="products">
+        <!-- Products load here -->
+    </div>
+
+    <!-- Cart Sidebar -->
+    <div class="cart-panel">
+        <h3>🛒 Shopping Cart <span id="cart-count">0</span></h3>
+        <div id="cart-items">
+            <p>Cart empty</p>
+        </div>
+        <div class="cart-total">
+            <strong>Total: $<span id="total-price">0</span></strong>
+        </div>
+        <button class="btn-checkout" onclick="showCheckout()">Checkout</button>
+        <button onclick="clearCart()">Clear Cart</button>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div id="checkout-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeCheckout()">&times;</span>
+            <h2>Checkout</h2>
+            <form id="checkout-form">
+                <input type="text" placeholder="Full Name *" required>
+                <input type="email" placeholder="Email *" required>
+                <input type="tel" placeholder="Phone">
+                <textarea placeholder="Shipping Address"></textarea>
+                <input type="text" placeholder="Card Number">
+                <div class="order-summary">
+                    <p>Items: <span id="modal-cart-count">0</span></p>
+                    <p>Total: $<span id="modal-total">0</span></p>
+                </div>
+                <button type="submit">Place Order</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+const API_BASE = '/api';
+
+// Load products
+async function loadProducts() {
+    try {
+        const res = await fetch(`${API_BASE}/products`);
+        const products = await res.json();
+        displayProducts(products);
+    } catch (e) {
+        console.error('Load error', e);
+    }
+}
+
+// Display products
+function displayProducts(products) {
+    const grid = document.getElementById('products');
+    grid.innerHTML = products.map(p => `
+        <div class="product-card">
+            <img src="https://via.placeholder.com/250x200?text=${p.name}" alt="${p.name}">
+            <h3>${p.name}</h3>
+            <p>$${p.price}</p>
+            <button onclick="addToCart(${p.id}, '${p.name}', ${p.price})">
+                Add to Cart
+            </button>
+        </div>
+    `).join('');
+}
+
+// Add to cart
+function addToCart(id, name, price) {
+    fetch(`${API_BASE}/cart/add`, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({id, quantity: 1})
+    }).then(() => updateCartDisplay());
+}
+
+// Update cart display
+async function updateCartDisplay() {
+    const res = await fetch(`${API_BASE}/cart`);
+    const data = await res.json();
+    document.getElementById('cart-count').textContent = Object.values(data.cart).reduce((a,b)=>a+b,0);
+    document.getElementById('total-price').textContent = data.total.toFixed(2);
+    // Update cart items list...
+}
+
+// Checkout functions
+function showCheckout() {
+    document.getElementById('checkout-modal').style.display = 'flex';
+}
+function closeCheckout() {
+    document.getElementById('checkout-modal').style.display = 'none';
+}
+function clearCart() {
+    fetch(`${API_BASE}/cart/clear`, {method: 'POST'}).then(updateCartDisplay);
+}
+
+// Init
+loadProducts();
+updateCartDisplay();
+document.getElementById('checkout-form').addEventListener('submit', e => {
+    e.preventDefault();
+    alert('Order placed! (Demo)');
+    closeCheckout();
+});
+</script>
+{% endblock %}
+
